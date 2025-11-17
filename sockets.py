@@ -1,11 +1,6 @@
 import bpy
 from bpy.props import StringProperty, PointerProperty
-from bpy.types import NodeSocketStandard, NodeSocketString
-
-if bpy.app.version < (4, 0, 0):
-    from bpy.types import NodeSocketInterface as NodeSocket
-else:
-    from bpy.types import NodeSocket
+from bpy.types import NodeSocketStandard, NodeSocketString, NodeSocket
 
 from .utils import gather_object_property, filter_on_components, filter_entity_type, update_nodes, should_export_node_entity
 
@@ -37,16 +32,11 @@ class BGHubsEntitySocketInterface(NodeSocket):
     bl_idname = "BGHubsEntitySocketInterface"
     bl_socket_idname = "BGHubsEntitySocket"
 
-    if bpy.app.version < (4, 0, 0):
-        def draw(self, context, layout):
-            pass
-        def draw_color(self, context):
-            return (0.2, 1.0, 0.2, 1.0)
-    else:
-        def draw(self, context, layout, node, text):
-            pass
-        def draw_color(self, context, node):
-            return (0.2, 1.0, 0.2, 1.0)
+    def draw(self, context, layout, node, text):
+        pass
+
+    def draw_color(self, context, node):
+        return (0.2, 1.0, 0.2, 1.0)
 
 
 def update_entity_socket(self, context):
@@ -183,17 +173,11 @@ class BGHubsAnimationActionSocketInterface(NodeSocket):
     bl_idname = "BGHubsAnimationActionSocketInterface"
     bl_socket_idname = "BGHubsAnimationActionSocket"
 
-    if bpy.app.version < (4, 0, 0):
-        def draw(self, context, layout):
-            pass
-        def draw_color(self, context):
-            return (0.2, 1.0, 0.2, 1.0)
-    else:
-        def draw(self, context, layout, node, text):
-            pass
+    def draw(self, context, layout, node, text):
+        pass
 
-        def draw_color(self, context, node):
-            return (0.2, 1.0, 1.0, 1.0)
+    def draw_color(self, context, node):
+        return (0.2, 1.0, 1.0, 1.0)
 
 
 class BGHubsAnimationActionSocket(NodeSocketStandard):
@@ -210,16 +194,11 @@ class BGHubsPlayerSocketInterface(NodeSocket):
     bl_idname = "BGHubsPlayerSocketInterface"
     bl_socket_idname = "BGHubsPlayerSocket"
 
-    if bpy.app.version < (4, 0, 0):
-        def draw(self, context, layout):
-            pass
-        def draw_color(self, context):
-            return (0.2, 1.0, 0.2, 1.0)
-    else:
-        def draw(self, context, layout, node, text):
-            pass
-        def draw_color(self, context, node):
-            return (1.00, 0.91, 0.34, 1.0)
+    def draw(self, context, layout, node, text):
+        pass
+
+    def draw_color(self, context, node):
+        return (1.00, 0.91, 0.34, 1.0)
 
 
 class BGHubsPlayerSocket(NodeSocketStandard):

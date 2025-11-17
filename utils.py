@@ -18,14 +18,10 @@ if bpy.app.version >= (4, 3, 0):
     from io_scene_gltf2.blender.exp import nodes as gltf2_blender_gather_nodes
     from io_scene_gltf2.blender.exp.material import materials as gltf2_blender_gather_materials
     from io_scene_gltf2.io.com.constants import TextureFilter, TextureWrap
-
-elif bpy.app.version >= (3, 6, 0):
+else:
+    # Blender 4.0 - 4.2
     from io_scene_gltf2.blender.exp import gltf2_blender_gather_nodes
     from io_scene_gltf2.blender.exp.material import gltf2_blender_gather_materials
-    from io_scene_gltf2.io.com.gltf2_io_constants import TextureFilter, TextureWrap
-else:
-    from io_scene_gltf2.blender.exp import gltf2_blender_gather_nodes
-    from io_scene_gltf2.blender.exp import gltf2_blender_gather_materials
     from io_scene_gltf2.io.com.gltf2_io_constants import TextureFilter, TextureWrap
 
 
@@ -40,12 +36,8 @@ def redraw_area(context, area_id):
 def gather_material_property(export_settings, blender_object, target, property_name):
     blender_material = getattr(target, property_name)
     if blender_material:
-        if bpy.app.version < (4, 0, 0):
-            material = gltf2_blender_gather_materials.gather_material(
-                blender_material, 0, export_settings)
-        else:
-            material = gltf2_blender_gather_materials.gather_material(
-                blender_material, export_settings)[0]
+        material = gltf2_blender_gather_materials.gather_material(
+            blender_material, export_settings)[0]
         return {
             "__mhc_link_type": "material",
             "index": material
@@ -124,22 +116,13 @@ def gather_texture_property(export_settings, blender_object, target, property_na
 
 def gather_object_property(export_settings, blender_object):
     if blender_object:
-        if bpy.app.version < (3, 2, 0):
-            node = gltf2_blender_gather_nodes.gather_node(
-                blender_object,
-                blender_object.library.name if blender_object.library else None,
-                blender_object.users_scene[0],
-                None,
-                export_settings
-            )
-        else:
-            vtree = export_settings['vtree']
-            vnode = vtree.nodes[next((uuid for uuid in vtree.nodes if (
-                vtree.nodes[uuid].blender_object == blender_object)), None)]
-            node = vnode.node or gltf2_blender_gather_nodes.gather_node(
-                vnode,
-                export_settings
-            )
+        vtree = export_settings['vtree']
+        vnode = vtree.nodes[next((uuid for uuid in vtree.nodes if (
+            vtree.nodes[uuid].blender_object == blender_object)), None)]
+        node = vnode.node or gltf2_blender_gather_nodes.gather_node(
+            vnode,
+            export_settings
+        )
 
         return {
             "__mhc_link_type": "node",
@@ -197,12 +180,8 @@ def update_gltf_network_dependencies(node, export_settings, blender_object, dep,
         )
         add_component_to_node(gltf_object, dep, value, export_settings)
     elif type(blender_object) is bpy.types.Material:
-        if bpy.app.version < (4, 0, 0):
-            gltf_object = gltf2_blender_gather_materials.gather_material(
-                blender_object, 0, export_settings)
-        else:
-            gltf_object = gltf2_blender_gather_materials.gather_material(
-                blender_object,  export_settings)[0]
+        gltf_object = gltf2_blender_gather_materials.gather_material(
+            blender_object, export_settings)[0]
         add_component_to_node(gltf_object, dep, value, export_settings)
 
 

@@ -688,8 +688,8 @@ class glTF2ExportUserExtension:
             if nodes:
                 if gltf2_object.extensions is None:
                     gltf2_object.extensions = {}
-                gltf2_object.extensions["MOZ_behavior"] = self.Extension(
-                    name="MOZ_behavior",
+                gltf2_object.extensions["KHR_interactivity"] = self.Extension(
+                    name="KHR_interactivity",
                     extension={
                         "behaviors": [{
                             "customEvents": customEvents,

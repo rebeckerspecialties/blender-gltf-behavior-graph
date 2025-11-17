@@ -1,7 +1,8 @@
-# Behavior Graphs
-The Behavior Graphs Blender add-on adds support for authoring Hubs compatible Behavior Graphs inside Blender. A behavior graph is a series of interconnected nodes that represent behaviors and interactions in a 3D asset. It can respond to events and cause changes in the asset’s appearance and behavior. 
+# Behavior Graphs (glTF KHR_interactivity)
 
-This implementation of Behavior Graphs is is based on the Khronos [KHR_interactivity](https://github.com/KhronosGroup/glTF/blob/interactivity/extensions/2.0/Khronos/KHR_interactivity/Specification.adoc) spec and it will be updated to align with the `KHR_interactivity` spec as it evolves. 
+The Behavior Graphs Blender add-on adds support for authoring behavior graphs inside Blender using the Khronos [KHR_interactivity](https://github.com/KhronosGroup/glTF/blob/interactivity/extensions/2.0/Khronos/KHR_interactivity/Specification.adoc) specification for glTF 2.0.
+
+A behavior graph is a series of interconnected nodes that represent behaviors and interactions in a 3D asset. It can respond to events and cause changes in the asset's appearance and behavior. This implementation exports glTF files with the `KHR_interactivity` extension, enabling portable, standards-based interactivity that can be used across different platforms and engines (including Hubs, BabylonJS 8.37.0+, and other KHR_interactivity-compatible runtimes). 
 
 For more information:
 - https://www.khronos.org/blog/deliver-interactive-experiences-with-gltf-a-node-graph-based-approach
@@ -15,9 +16,13 @@ This add-on is in early Alpha state and continuously evolving so backwards compa
 You can read an intro to Behavior graphs here: [Behavior Graphs Intro](docs/intro-behavior-graphs.md).
 
 # Installation and Basic Usage
-This add-on is compatible with **Blender 3.6** to **Blender 4.4**.
+This add-on is compatible with **Blender 4.0** to **Blender 4.5.x**.
 
 This add-on requires the [Hubs Blender Exporter Addon](https://github.com/Hubs-Foundation/hubs-blender-exporter). You'll need both installed and the Hubs Blender Exporter add-on needs to be loaded before the Behavior Graphs add-on.
+
+## Installation
+
+For detailed installation and testing instructions from local git clones, see [TESTING.md](TESTING.md).
 
 Behavior graphs is still in alpha state and not part of the main Hubs client branch. That means it will not work on regular hubs instances or on the official hubs demo server. 
 

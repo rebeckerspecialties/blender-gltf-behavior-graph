@@ -7,12 +7,12 @@ from bpy.props import IntVectorProperty, PointerProperty
 
 bl_info = {
     "name": "Behavior Graph Editor",
-    "blender": (3, 2, 0),
+    "blender": (4, 0, 0),
     "category": "Node",
     "author": "netpro2k, keianhzo",
-    "version": (0, 0, 4),
+    "version": (0, 1, 0),
     "location": "Node Editor > Sidebar > Behavior Graph",
-    "description": "Create and export GLTF KHR_behavior graphs using Blender's node group editor"
+    "description": "Create and export glTF KHR_interactivity graphs using Blender's node group editor"
 }
 
 glTF2ExportUserExtension = behavior_graph.glTF2ExportUserExtension
